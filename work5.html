@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Salary Management System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e9eef2;
+        }
+        .container {
+            width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        h2 {
+            text-align: center;
+        }
+        input {
+            width: 95%;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 7px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: darkgreen;
+        }
+        #output {
+            margin-top: 20px;
+        }
+        table.output {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table.output th, table.output td {
+            border: 1px solid #ccc;
+            padding: 6px;
+            text-align: center;
+        }
+        table.output th {
+            background: #007BFF;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="container">  
+<h2>Employee Salary Management System</h2>
+<table width="100%" cellpadding="5">
+<tr>
+<td>Employee Name</td><td>:</td>
+<td><input type="text" id="name"></td>
+</tr>
+<tr>
+<td>Employee Id</td><td>:</td>
+<td><input type="text" id="empId"></td>
+</tr>
+<tr>
+<td>Employee Salary</td><td>:</td>
+<td><input type="number" id="salary"></td>
+</tr>
+<tr>
+<td>Employee Department</td><td>:</td>
+<td><input type="text" id="dept"></td>
+</tr>
+<tr>
+<td><button onclick="addEmployee()">Add</button></td>
+<td><button onclick="displayEmployees()">Display</button></td>
+<td><button onclick="filterSalary()">>50000</button></td>
+</tr>
+<tr>
+<td><button onclick="totalSalary()">Total</button></td>
+<td><button onclick="averageSalary()">Average</button></td>
+<td><button onclick="countDepartment()">Dept Count</button></td>
+</tr>
+</table>
+<div id="output"></div>
+</div>
+<script>
+let employees = []
+function addEmployee(){
+    let emp = {
+        name: name.value,
+        id: empId.value,
+        salary: +salary.value,
+        dept: dept.value
+    }
+    employees.push(emp)
+    output.innerHTML = "Employee Added ✅"
+    name.value = empId.value = salary.value = dept.value = ""
+}
+function displayEmployees(){
+    let html = "<table class='output'><tr><th>Name</th><th>ID</th><th>Salary</th><th>Dept</th></tr>"
+    employees.forEach(e=>{
+        html += `<tr>
+        <td>${e.name}</td>
+        <td>${e.id}</td>
+        <td>${e.salary}</td>
+        <td>${e.dept}</td>
+        </tr>`
+    })
+    output.innerHTML = html + "</table>"
+}
+function filterSalary(){
+    let html = "<table class='output'><tr><th>Name</th><th>Salary</th></tr>"
+    employees.filter(e=>e.salary>50000).forEach(e=>{
+        html += `<tr>
+        <td>${e.name}</td>
+        <td>${e.salary}</td>
+        </tr>`
+    })
+    output.innerHTML = html + "</table>"
+}
+function totalSalary(){
+    let total = employees.reduce((a,e)=>a+e.salary,0)
+    output.innerHTML = "Total Salary: " + total
+}
+function averageSalary(){
+    let avg = employees.reduce((a,e)=>a+e.salary,0)/(employees.length||1)
+    output.innerHTML = "Average Salary: " + avg.toFixed(2)
+}
+function countDepartment(){
+    let count = {}
+    employees.forEach(e=>{
+        count[e.dept] = (count[e.dept]||0)+1
+    })
+    let html = "<table class='output'><tr><th>Department</th><th>Count</th></tr>"
+    for(let d in count){
+        html += `<tr><td>${d}</td><td>${count[d]}</td></tr>`
+    }
+    output.innerHTML = html + "</table>"
+}
+</script>
+
+</body>
+</html>

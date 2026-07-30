@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratan patel 2025B15410132</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e9eef2;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 500px;
+            margin: 70px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        input {
+            width: 85%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        button {
+            width: 90%;
+            padding: 10px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 6px;
+            background: #6f42c1;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #5936a2;
+        }
+        p {
+            margin-top: 15px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 id="heading">Welcome to JavaScript Lab</h1>
+    <input id="input" type="text" placeholder="Enter new heading text">
+    <button onclick="changeheading()">Change Heading</button>
+    <button id="background">Change Background</button>
+    <button id="size">Increase Font Size</button>
+    <button onclick="showhide()">Show/Hide Paragraph</button>
+    <button onclick="reset()">Reset</button>
+    <p id="para">This is a sample Paragraph. JavaScript events can dynamically change content.</p>
+</div>
+<script>
+let headingEl = document.getElementById("heading")
+let txt = document.getElementById("input")
+let sizeEl = document.getElementById("size")
+let bgcolor = document.getElementById("background")
+let sizes = ["32px", "36px", "42px", "48px"]
+let index = 1 
+bgcolor.addEventListener("click", function(){
+    let r = Math.floor(Math.random() * 256)
+    let g = Math.floor(Math.random() * 256)
+    let b = Math.floor(Math.random() * 256)
+    document.body.style.backgroundColor = "rgb(" + r + "," + g + "," + b + ")"
+})
+sizeEl.addEventListener("click", function(){
+    headingEl.style.fontSize = sizes[index]
+    index++
+    if(index >= sizes.length){
+        index = 0
+    }
+})
+function changeheading(){
+    let text = txt.value
+    headingEl.textContent = text
+}
+function showhide() {
+    let para = document.getElementById("para")
+    if (para.style.display === "none") {
+        para.style.display = "block"
+    } else {
+        para.style.display = "none"
+    }
+}
+function reset() {
+    headingEl.textContent = "Welcome to JavaScript Lab"
+    document.body.style.backgroundColor = "white"
+    headingEl.style.fontSize = "32px"
+    index = 1
+    let para = document.getElementById("para")
+    para.style.display = "block"
+    txt.value = ""
+}
+</script>
+</body>
+</html>
